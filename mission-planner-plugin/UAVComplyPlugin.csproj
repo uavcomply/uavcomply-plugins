@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net48;net8.0-windows</TargetFrameworks>
+    <UseWindowsForms>true</UseWindowsForms>
+    <LangVersion>10.0</LangVersion>
+    <Nullable>enable</Nullable>
+    <AssemblyName>UAVComply.MissionPlannerPlugin</AssemblyName>
+    <RootNamespace>UAVComply.MissionPlannerPlugin</RootNamespace>
+    <Version>1.0.0</Version>
+    <Authors>UAVComply</Authors>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="MissionPlanner" Condition="Exists('$(MissionPlannerDir)\MissionPlanner.exe')">
+      <HintPath>$(MissionPlannerDir)\MissionPlanner.exe</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="System.Net.Http" Condition="'$(TargetFramework)' == 'net48'" />
+    <Reference Include="System.Security" />
+  </ItemGroup>
+</Project>

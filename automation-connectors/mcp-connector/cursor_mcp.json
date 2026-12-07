@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "uavcomply": {
+      "url": "https://www.uavcomply.com/api/mcp",
+      "headers": {
+        "Authorization": "Bearer YOUR_UAVCOMPLY_API_KEY"
+      }
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "name": "UAVComply — Pre-Flight Dispatch Gate Check",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "uavcomply-dispatch-check",
+        "options": {}
+      },
+      "id": "dispatch-request",
+      "name": "Mission Dispatch Trigger",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [220, 260]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://www.uavcomply.com/api/v1/dispatch/check",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{$env.UAVCOMPLY_API_KEY}}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\"aircraftId\": \"{{$json.body.aircraftId}}\", \"corridorId\": \"{{$json.body.corridorId}}\", \"strictHttpCode\": true}"
+      },
+      "id": "call-dispatch-gate",
+      "name": "Evaluate 7-Gate Dispatch Clearance",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [480, 260]
+    }
+  ],
+  "connections": {
+    "Mission Dispatch Trigger": {
+      "main": [
+        [
+          {
+            "node": "Evaluate 7-Gate Dispatch Clearance",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

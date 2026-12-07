@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "uavcomply": {
+      "command": "npx",
+      "args": ["-y", "@uavcomply/mcp-connector"],
+      "env": {
+        "UAVCOMPLY_API_KEY": "YOUR_UAVCOMPLY_API_KEY",
+        "UAVCOMPLY_BASE_URL": "https://www.uavcomply.com"
+      }
+    }
+  }
+}

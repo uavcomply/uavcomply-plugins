@@ -1,0 +1,20 @@
+{
+  "name": "@uavcomply/custody-verifier",
+  "version": "1.0.0",
+  "description": "Zero-dependency CLI for verifying UAVComply telemetry SHA-256 digests and airworthiness seals.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "uavcomply-verify": "./bin/uavcomply-verify.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "keywords": [
+    "uavcomply",
+    "sha256",
+    "telemetry",
+    "aviation",
+    "compliance"
+  ]
+}

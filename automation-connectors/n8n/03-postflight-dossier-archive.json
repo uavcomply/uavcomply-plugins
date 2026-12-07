@@ -1,0 +1,45 @@
+{
+  "name": "UAVComply — Post-Flight Verification Archive",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "uavcomply-postflight-archive",
+        "options": {}
+      },
+      "id": "ingest-webhook",
+      "name": "Telemetry Ingest Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [220, 260]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "=https://www.uavcomply.com/api/verify/{{$json.body.data.verificationId}}"
+      },
+      "id": "fetch-custody-seal",
+      "name": "Fetch Custody Verification Seal",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [480, 260]
+    }
+  ],
+  "connections": {
+    "Telemetry Ingest Webhook": {
+      "main": [
+        [
+          {
+            "node": "Fetch Custody Verification Seal",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

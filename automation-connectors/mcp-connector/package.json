@@ -1,0 +1,13 @@
+{
+  "name": "@uavcomply/mcp-connector",
+  "version": "1.0.0",
+  "description": "Stdio JSON-RPC 2.0 Model Context Protocol bridge connecting Claude Desktop, Cursor, Windsurf, and Antigravity to UAVComply.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "uavcomply-mcp": "./bin/uavcomply-mcp-stdio.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

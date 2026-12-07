@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "UAVComply Signed Webhook Envelope",
+  "type": "object",
+  "required": ["schemaVersion", "event", "occurredAtUtc", "data"],
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "const": "uavcomply.webhook.v1"
+    },
+    "event": {
+      "type": "string",
+      "enum": [
+        "flight.grounded",
+        "flight.telemetry_ingested",
+        "dispatch.blocked",
+        "maintenance.due",
+        "integration.test"
+      ]
+    },
+    "occurredAtUtc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "data": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "name": "UAVComply — Grounded Aircraft & Anomaly Alert",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "uavcomply-grounded-alert",
+        "options": {}
+      },
+      "id": "webhook-trigger",
+      "name": "UAVComply Signed Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [220, 280]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "string": [
+            {
+              "value1": "={{$json.body.event}}",
+              "operation": "equals",
+              "value2": "flight.grounded"
+            }
+          ]
+        }
+      },
+      "id": "filter-grounded",
+      "name": "Filter Grounded Events",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [480, 280]
+    },
+    {
+      "parameters": {
+        "channel": "#flight-ops-alerts",
+        "text": "=:warning: Grounding Lock triggered on {{$json.body.data.aircraftName}}: {{$json.body.data.summary}}"
+      },
+      "id": "notify-slack",
+      "name": "Notify Chief Pilot",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2,
+      "position": [760, 240]
+    }
+  ],
+  "connections": {
+    "UAVComply Signed Webhook": {
+      "main": [
+        [
+          {
+            "node": "Filter Grounded Events",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter Grounded Events": {
+      "main": [
+        [
+          {
+            "node": "Notify Chief Pilot",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
